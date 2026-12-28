@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Cute Paws Home</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/admin/admin.css?v=5">
+</head>
+<body>
+
+<!-- Login -->
+<div id="login-screen" class="login-body" hidden>
+  <form class="login card" id="login-form">
+    <h1>Admin login</h1>
+    <div class="flash err" id="login-error" role="alert" hidden></div>
+    <label for="u">Username</label>
+    <input id="u" name="username" autocomplete="username" required value="admin">
+    <label for="p">Password</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn primary" type="submit">Log in</button>
+    <a class="muted small" href="/">← Back to website</a>
+  </form>
+</div>
+
+<!-- Editor -->
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <b class="brand-small">Cute Paws Home · Admin</b>
+      <div class="topbar-links">
+        <a href="/" target="_blank" rel="noopener">View website ↗</a>
+        <button type="button" class="linklike" id="logout">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="single">
+    <div id="flash"></div>
+
+    <nav class="jump" aria-label="Sections">
+      <button type="button" data-tab="puppies" aria-pressed="true">Puppies</button>
+      <button type="button" data-tab="contact" aria-pressed="false">WhatsApp &amp; email</button>
+      <button type="button" data-tab="pages" aria-pressed="false">Pages</button>
+    </nav>
+
+    <!-- Puppies: list -->
+    <section id="tab-puppies">
+      <div class="head"><h1>Puppies</h1><button class="btn primary" type="button" id="pup-add">+ Add a puppy</button></div>
+      <div class="pup-filters">
+        <label class="sr-only" for="pup-q">Search puppies</label><input id="pup-q" type="search" placeholder="Search by name" autocomplete="off">
+        <label class="sr-only" for="pup-breed">Breed</label><select id="pup-breed"></select>
+        <label class="sr-only" for="pup-status">Status</label>
+        <select id="pup-status"><option value="">All statuses</option><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select>
+      </div>
+      <p class="muted small" id="pup-count"></p>
+      <div class="pup-list" id="pup-list"><p class="muted">Loading…</p></div>
+    </section>
+
+    <!-- Puppies: add / edit one -->
+    <section id="tab-edit" hidden>
+      <div class="head"><h1 id="edit-title">Edit puppy</h1><button class="btn" type="button" id="edit-back">← Back to puppies</button></div>
+      <form class="card" id="edit-form" novalidate>
+        <div class="cols">
+          <div class="field"><label for="e-name">Name <span class="req">*</span></label><input id="e-name" maxlength="60" autocomplete="off"></div>
+          <div class="field"><label for="e-breed">Breed <span class="req">*</span></label><select id="e-breed"></select></div>
+          <div class="field"><label for="e-sex">Sex</label><select id="e-sex"><option>Female</option><option>Male</option></select></div>
+        </div>
+        <div class="cols">
+          <div class="field"><label for="e-price">Price (USD)</label><input id="e-price" inputmode="numeric" autocomplete="off" placeholder="3200"><small class="help">Leave empty to show "Ask for price".</small></div>
+          <div class="field"><label for="e-status">Status</label><select id="e-status"><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold (moves to Previous Puppies)</option></select></div>
+          <div class="field"><label for="e-color">Color</label><input id="e-color" maxlength="80" autocomplete="off"></div>
+        </div>
+        <div class="cols">
+          <div class="field"><label for="e-age">Age</label><input id="e-age" maxlength="40" autocomplete="off" placeholder="e.g. 10 weeks"></div>
+          <div class="field"><label for="e-size">Adult size</label><input id="e-size" maxlength="40" autocomplete="off" placeholder="e.g. 5–8 lb"></div>
+          <div class="field"><label for="e-vac">Vaccinations</label><input id="e-vac" maxlength="80" autocomplete="off" placeholder="e.g. Up to date (5-in-1)"></div>
+        </div>
+        <p class="help">Age, adult size, color and vaccinations only show on the website when they're filled in.</p>
+        <div class="field"><label for="e-about">Description</label><textarea id="e-about" rows="5" maxlength="5000"></textarea><small class="help">Shown on the puppy's page. Leave a blank line between paragraphs.</small></div>
+        <div class="field"><span class="lbl">Photos</span><div class="pup-photos" id="e-photos"></div><div class="ph-status" id="e-msg" role="status"></div><small class="help">Up to 12 photos, resized automatically. The first one is the main picture. With no photos, the breed photo is shown.</small></div>
+        <div class="field check"><input type="checkbox" id="e-feat"><label for="e-feat">Featured (shown first on the home page)</label></div>
+        <div class="form-actions"><button class="btn primary" type="submit" id="edit-save">Save puppy</button><button class="btn" type="button" id="edit-cancel">Cancel</button><button class="btn danger push" type="button" id="edit-delete">Delete puppy</button></div>
+      </form>
+    </section>
+
+    <!-- WhatsApp number and email -->
+    <section id="tab-contact" hidden>
+      <div class="head"><h1>WhatsApp &amp; email</h1></div>
+      <form class="card" id="contact-form" novalidate>
+        <div class="field">
+          <label for="wa-number">WhatsApp number <span class="req">*</span></label>
+          <input id="wa-number" inputmode="tel" autocomplete="off" placeholder="15307238510">
+          <small class="help">Every WhatsApp button opens a chat with this number. Country code + number, digits only. US example: <b>15307238510</b>. India example: <b>919876543210</b>.</small>
+        </div>
+        <div class="field">
+          <label for="wa-display">Number as shown on the website</label>
+          <input id="wa-display" autocomplete="off" maxlength="40" placeholder="+1 (530) 723-8510">
+          <small class="help">Leave empty to show the number above with a + in front.</small>
+        </div>
+        <div class="test-row">
+          <a class="btn small wa" id="wa-test" href="#" target="_blank" rel="noopener">Test this number in WhatsApp</a>
+          <span class="muted small" id="wa-preview"></span>
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="off" maxlength="120" placeholder="name@example.com">
+          <small class="help">Shown in the footer, on the Contact page and in the Delivery and Health Guarantee pages. Leave empty to hide it from the footer and Contact page.</small>
+        </div>
+        <div class="form-actions"><button class="btn primary" type="submit">Save changes</button></div>
+      </form>
+    </section>
+
+    <!-- Delivery, health and legal pages -->
+    <section id="tab-pages" hidden>
+      <div class="head"><h1>Pages</h1></div>
+      <div class="format-help">
+        Paste or type your text, with a blank line between paragraphs. <code>## </code> starts a heading, <code>### </code> a smaller heading, <code>- </code> a bullet point, <code>1. </code> a numbered step, and <code>**word**</code> makes bold text.<br>
+        Write <code>{whatsapp}</code> or <code>{email}</code> and the website fills in your current number or email, so you only change them in one place.
+      </div>
+      <form id="pages-form" class="form" novalidate>
+        <div id="policies"></div>
+        <div class="form-actions"><button class="btn primary" type="submit">Save changes</button><span class="muted small" id="saved-at"></span></div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<!-- Server not reachable -->
+<div id="offline" class="login-body" hidden>
+  <div class="login card">
+    <h1>Admin isn't available</h1>
+    <p>The admin login runs from <code>_worker.js</code> on Cloudflare Pages, and it isn't responding at this address.</p>
+    <p class="small" id="offline-detail"></p>
+    <ul class="small muted" style="padding-left:1.1rem;margin:0">
+      <li>Is this address your <b>Pages</b> project? If cutepawshome.com is still connected to the old Worker, try your <b>.pages.dev</b> address first.</li>
+      <li>Did you upload the whole <b>cutepawshome-upload</b> folder? It must include <b>_worker.js</b>.</li>
+    </ul>
+    <a class="muted small" href="/">← Back to website</a>
+  </div>
+</div>
+
+<script src="/admin/admin.js?v=5" defer></script>
+</body>
+</html>
