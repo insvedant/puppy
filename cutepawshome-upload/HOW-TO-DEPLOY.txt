@@ -1,0 +1,77 @@
+CUTE PAWS HOME: UPLOAD TO CLOUDFLARE PAGES (no GitHub needed)
+
+Upload the folder "cutepawshome-upload". It contains the whole website plus
+_worker.js (the admin login and saving). Pages runs _worker.js automatically.
+
+Use PAGES, not a Worker. A Worker created by uploading files can't run code,
+which is why it said "Variables cannot be added to a Worker that only has static assets".
+
+
+1. CREATE THE STORAGE (one time)
+   Cloudflare dashboard → Storage & Databases → Workers KV → Create
+   Name it: cutepawshome-settings
+
+2. CREATE THE PAGES PROJECT
+   Workers & Pages → Create → Pages → "Upload assets" (Use direct upload)
+   Project name: cutepawshome
+   Drag in the folder "cutepawshome-upload" → Deploy
+
+3. CONNECT THE STORAGE
+   Your Pages project → Settings → Bindings → Add → KV namespace
+     Variable name:  SETTINGS     (capital letters, exactly like this)
+     KV namespace:   cutepawshome-settings
+   Save.
+
+4. SET THE ADMIN PASSWORD
+   Your Pages project → Settings → Variables and Secrets → Add
+     Type: Secret    Name: ADMIN_PASSWORD    Value: (your password)
+   Save. (Optional: ADMIN_USERNAME if you don't want the username "admin".)
+
+5. UPLOAD AGAIN (needed once, so steps 3 and 4 take effect)
+   Your Pages project → Deployments → Create deployment → drag in "cutepawshome-upload" again.
+
+6. CHECK IT WORKS
+   Open https://cutepawshome.pages.dev/api/settings
+   (or whatever .pages.dev address Cloudflare gave your project)
+   It should show {} and not an error page.
+   Then open https://cutepawshome.pages.dev/admin and log in:
+     Username: admin
+     Password: the one from step 4
+
+7. MOVE cutepawshome.com TO THE NEW PAGES PROJECT
+   a) Remove it from the old Worker:
+      Workers & Pages → the old Worker → Settings → Domains & Routes →
+      cutepawshome.com (and www.cutepawshome.com, if listed) → Remove
+   b) Add it to Pages:
+      Your Pages project → Custom domains → Set up a custom domain → cutepawshome.com
+      (repeat for www.cutepawshome.com if you use it)
+   It usually starts working within a few minutes.
+   You can then delete the old Worker.
+
+
+UPDATING THE SITE LATER
+Log in at https://cutepawshome.com/admin. No upload needed for any of this:
+- Puppies: add, edit, delete, price, description, photos, available/reserved/sold
+- WhatsApp & email: change the number or email everywhere on the website at once
+- Pages: Delivery, Health Guarantee, Privacy, Terms and Refund text
+Changes show on the website within about a minute.
+
+Anything else (design, menu, breeds): edit the files and upload the folder again.
+Your admin changes and photos are kept.
+
+After you first save a puppy in the admin, the admin's puppy list is the one the
+website uses. Uploading a new package won't change your puppies after that.
+
+UPLOADING THROUGH GITHUB
+GitHub takes 100 files at a time: upload the "images" folder first, then the rest.
+Old files blog.html, post.html, faq.html and buy-safely.html can be deleted from
+GitHub. If you leave them there, visitors still get "Page not found".
+
+
+FORGOT THE PASSWORD
+  Settings → Variables and Secrets → edit ADMIN_PASSWORD → save → upload the folder again (step 5).
+
+TROUBLESHOOTING
+- /admin says "Admin isn't available": the upload is missing _worker.js. Upload the whole folder.
+- Login says the password isn't set: do step 4, then step 5.
+- Saving says storage isn't connected: do step 3 (name SETTINGS), then step 5.
