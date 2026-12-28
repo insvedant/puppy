@@ -448,7 +448,7 @@
         description: (p.name + " is a " + (p.age || "") + " " + (p.color || "") + " " + b.name + " " + String(p.sex || "").toLowerCase() + " puppy. " + (p.about || "")).replace(/\s+/g, " "),
         waMessage: msg,
         html: '<div class="wrap" style="padding-block:1.2rem 0"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/puppies">Available puppies</a> / <span>' + esc(p.name) + "</span></nav></div>" +
-          '<section style="padding-top:1rem"><div class="wrap detail"><div data-gallery><div class="gallery-main" style="background:' + bg + '">' + slides + "</div>" + thumbs + "</div><div>' +
+                    '<section style="padding-top:1rem"><div class="wrap detail"><div data-gallery><div class="gallery-main" style="background:' + bg + '">' + slides + "</div>" + thumbs + "</div><div>" +
           '<a class="eyebrow" href="' + link.breed(b.slug) + '" style="text-decoration:none">' + esc(b.name) + '</a><h1 style="margin-top:.4rem">' + esc(p.name) + '</h1><div class="big-price">' + (p.status === "sold" ? "Found a home" : priceText(p)) + "</div>" +
           (p.status === "reserved" ? '<p class="note">' + esc(p.name) + " is reserved. Message us to join the waitlist or see a similar puppy.</p>" : "") +
           '<table class="specs"><tbody>' + row("Breed", b.name) + row("Sex", p.sex) + row("Age", p.age) + row("Color", p.color) + row("Adult size", p.adultWeight) + row("Vaccinations", p.vaccinations) + "</tbody></table>" +
